@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kansoft – AI-Led Digital Transformation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --c-bg: #020818;
+    --c-green: #029e84;
+    --c-green-glow: rgba(2,158,132,0.35);
+    --c-blue: #4488ff;
+    --c-purple: #6644ff;
+    --c-white: #ffffff;
+    --font: 'Montserrat', sans-serif;
+    --font-alt: 'Rajdhani', sans-serif;
+    --anim: cubic-bezier(.25,.8,.25,1);
+  }
+
+  html, body {
+    background: var(--c-bg);
+    font-family: var(--font);
+    min-height: 100vh;
+  }
+
+  /* ─── HERO SHELL ─── */
+  .hero {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #020818 0%, #050d2a 45%, #0a0535 75%, #070318 100%);
+  }
+
+  /* ─── FULL-BLEED CANVAS ─── */
+  #heroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+  }
+
+  /* Subtle grid overlay on top of canvas */
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(2,158,132,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(2,158,132,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    mask-image: radial-gradient(ellipse 90% 90% at 60% 50%, rgba(0,0,0,0.5), transparent);
+  }
+
+  /* Scan line */
+  .scan-line {
+    position: absolute;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent 5%, rgba(2,158,132,0.35), rgba(68,204,255,0.35), transparent 95%);
+    animation: scan 7s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.4;
+  }
+  @keyframes scan {
+    0%   { top: -2px; opacity: 0; }
+    5%   { opacity: 0.4; }
+    95%  { opacity: 0.4; }
+    100% { top: 100%; opacity: 0; }
+  }
+
+  /* ─── CONTENT LAYER ─── */
+  .hero-inner {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+    min-height: 100vh;
+  }
+
+  /* ─── LEFT CONTENT ─── */
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    opacity: 0;
+    transform: translateY(28px);
+    animation: fadeUp 0.8s var(--anim) 0.3s forwards;
+  }
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: var(--font-alt);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: var(--c-green);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--c-green);
+    opacity: 0.7;
+  }
+
+  .hero-left h1 {
+    font-size: clamp(2rem, 3.6vw, 3rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+    text-transform: uppercase;
+    color: var(--c-white);
+    margin-bottom: 20px;
+    text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  }
+
+  .hero-left h1 .accent {
+    color: var(--c-green);
+  }
+
+  .hero-left p {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.72);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+
+  /* Credentials */
+  .credentials {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .credential-badge {
+    position: relative;
+    height: 68px;
+    width: 160px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s var(--anim);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .credential-badge:hover { transform: translateY(-4px); }
+  .credential-badge img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 6px;
+    transition: opacity 0.3s ease;
+  }
+  .badge-hover { opacity: 0; }
+  .badge-default { opacity: 1; }
+  .credential-badge:hover .badge-default { opacity: 0; }
+  .credential-badge:hover .badge-hover { opacity: 1; }
+
+  /* CTA */
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--c-green);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    padding: 16px 32px;
+    border-radius: 8px;
+    width: fit-content;
+    box-shadow: 0 6px 30px rgba(2,158,132,0.4), 0 0 0 0 rgba(2,158,132,0);
+    transition: all 0.35s var(--anim);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.15), transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+  }
+  .cta-btn:hover::after { transform: translateX(100%); }
+  .cta-btn:hover {
+    background: #fff;
+    color: var(--c-green);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(255,255,255,0.2);
+  }
+  .cta-arrow {
+    font-size: 18px;
+    transition: transform 0.3s ease;
+  }
+  .cta-btn:hover .cta-arrow { transform: translateX(4px); }
+
+  /* ─── RIGHT SIDE: floating stat cards over canvas ─── */
+  .hero-right {
+    position: relative;
+    height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Central orb */
+  .orb-wrap {
+    position: absolute;
+    top: 50%; left: 55%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    animation: fadeIn 1s ease 1.2s forwards;
+  }
+  @keyframes fadeIn { to { opacity: 1; } }
+
+  .orb-core {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 38%, rgba(2,158,132,0.4), rgba(10,0,79,0.7));
+    border: 1.5px solid rgba(2,158,132,0.5);
+    box-shadow:
+      0 0 40px rgba(2,158,132,0.3),
+      0 0 80px rgba(2,158,132,0.15),
+      inset 0 0 30px rgba(2,158,132,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    position: relative;
+    z-index: 5;
+    animation: orbPulse 4s ease-in-out infinite;
+  }
+  @keyframes orbPulse {
+    0%,100% { box-shadow: 0 0 40px rgba(2,158,132,0.3), 0 0 80px rgba(2,158,132,0.15); }
+    50%      { box-shadow: 0 0 60px rgba(2,158,132,0.5), 0 0 120px rgba(2,158,132,0.25); }
+  }
+
+  .orb-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(2,158,132,0.2);
+    top: 50%; left: 50%;
+    animation: orbSpin linear infinite;
+  }
+  .orb-ring::after {
+    content: '';
+    position: absolute;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    top: -4px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--c-green);
+    box-shadow: 0 0 10px var(--c-green);
+  }
+  .orb-ring-1 { width: 170px; height: 170px; margin: -85px 0 0 -85px; animation-duration: 9s; }
+  .orb-ring-1::after { background: #44ccff; box-shadow: 0 0 10px #44ccff; }
+  .orb-ring-2 { width: 240px; height: 240px; margin: -120px 0 0 -120px; animation-duration: 15s; animation-direction: reverse; border-color: rgba(68,136,255,0.18); }
+  .orb-ring-2::after { background: #8855ff; box-shadow: 0 0 10px #8855ff; }
+  .orb-ring-3 { width: 320px; height: 320px; margin: -160px 0 0 -160px; animation-duration: 24s; border-color: rgba(136,85,255,0.12); }
+  .orb-ring-3::after { background: #ff66cc; box-shadow: 0 0 10px #ff66cc; }
+  @keyframes orbSpin { to { transform: rotate(360deg); } }
+
+  /* Floating stat cards */
+  .fcard {
+    position: absolute;
+    background: rgba(5, 12, 40, 0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(2,158,132,0.22);
+    border-radius: 14px;
+    padding: 14px 18px;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(16px) scale(0.92);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(2,158,132,0.06);
+    min-width: 150px;
+  }
+  .fcard.show { opacity: 1; transform: translateY(0) scale(1); }
+  .fcard:hover { transform: translateY(-4px) scale(1.03) !important; box-shadow: 0 16px 50px rgba(0,0,0,0.5), 0 0 20px rgba(2,158,132,0.15); transition-delay: 0s !important; }
+
+  .fcard-label {
+    font-family: var(--font-alt);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--c-green);
+    margin-bottom: 5px;
+  }
+  .fcard-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+  }
+  .fcard-sub {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    margin-top: 3px;
+    font-family: var(--font-alt);
+    letter-spacing: 0.5px;
+  }
+
+  /* Bar rows */
+  .bar-rows { margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; font-size: 9px; color: rgba(255,255,255,0.6); font-family: var(--font-alt); letter-spacing: 0.5px; }
+  .bar-track { flex: 1; height: 3px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; width: 0; background: linear-gradient(90deg, #029e84, #44ccff); transition: width 1.6s cubic-bezier(0.4,0,0.2,1); }
+  .bar-pct { font-size: 9px; font-weight: 700; color: var(--c-green); min-width: 24px; text-align: right; }
+
+  /* Card positions */
+  .fcard-1 { top: 6%; left: -4%; transition-delay: 0.8s; }
+  .fcard-2 { top: 10%; right: -2%; transition-delay: 1.0s; }
+  .fcard-3 { bottom: 20%; right: 2%; transition-delay: 1.2s; }
+  .fcard-4 { bottom: 8%; left: 4%; transition-delay: 1.4s; }
+
+  /* Green pill badge */
+  .pill-badge {
+    position: absolute;
+    background: var(--c-green);
+    color: #fff;
+    font-family: var(--font-alt);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 40px;
+    white-space: nowrap;
+    box-shadow: 0 4px 20px rgba(2,158,132,0.5);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    transition-delay: 1.6s;
+  }
+  .pill-badge.show { opacity: 1; transform: scale(1); }
+  .pill-1 { top: 36%; left: -6%; }
+  .pill-2 { bottom: 36%; right: -4%; }
+
+  /* Flag pin */
+  .flag-pin {
+    position: absolute;
+    top: 32px; right: 32px;
+    width: 54px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 0 0 27px 27px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 6px;
+    padding-top: 10px;
+    z-index: 20;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    transition: transform 0.35s var(--anim);
+    cursor: pointer;
+    height: 80px;
+  }
+  .flag-pin:hover { transform: translateY(-4px); }
+  .flag-circle {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    box-shadow: 0 0 16px rgba(2,158,132,0.35);
+    animation: flagPulse 3s infinite ease-in-out;
+  }
+  @keyframes flagPulse {
+    0%,100% { box-shadow: 0 0 10px rgba(2,158,132,0.2); }
+    50%      { box-shadow: 0 0 24px rgba(2,158,132,0.5); }
+  }
+  .flag-circle svg { width: 100%; display: block; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 992px) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 120px 40px 80px;
+      min-height: auto;
+    }
+    .hero-right { height: 400px; width: 100%; }
+    .orb-wrap { left: 50%; }
+    .fcard-1 { top: 2%; left: 2%; }
+    .fcard-2 { top: 2%; right: 2%; }
+    .fcard-3 { bottom: 2%; right: 2%; }
+    .fcard-4 { bottom: 2%; left: 2%; }
+    .pill-1, .pill-2 { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    .hero-inner { padding: 100px 24px 60px; }
+    .hero-left h1 { font-size: 1.9rem; }
+    .credentials { flex-wrap: wrap; }
+    .hero-right { height: 320px; }
+    .fcard-value { font-size: 1.4rem; }
+    .flag-pin { top: 16px; right: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+
+  <!-- SHARED CANVAS: fills the entire hero, covers both left + right -->
+  <canvas id="heroCanvas"></canvas>
+
+  <!-- Grid overlay on canvas -->
+  <div class="grid-overlay"></div>
+
+  <!-- Scanning line -->
+  <div class="scan-line"></div>
+
+  <!-- Flag pin (top-right corner of hero) -->
+  <div class="flag-pin">
+    <div class="flag-circle">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <path fill="#d80027" d="M0 0h512v512H0z"/>
+        <path fill="#f0f0f0" d="M389.6 211.5h-83.8v-83.8h-91.6v83.8h-83.8v91.6h83.8v83.8h91.6v-83.8h83.8z"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Content grid -->
+  <div class="hero-inner">
+
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="eyebrow">AI-Led Digital Transformation</div>
+
+      <h1>
+        Your Partner<br>
+        in <span class="accent">Intelligent</span><br>
+        Digital Growth
+      </h1>
+
+      <p>
+        Kansoft helps enterprises modernize legacy systems, build intelligent platforms, and scale transformation initiatives through AI-led engineering, cloud modernization, and data-driven architectures.
+      </p>
+
+      <div class="credentials">
+        <a href="https://clutch.co/profile/kansoft-schweiz-gmbh" target="_blank" class="credential-badge">
+          <img src="https://kansoft.ch/wp-content/uploads/2026/02/soc-logo-hover.png" alt="SOC Hover" class="badge-hover">
+          <img src="https://kansoft.ch/wp-content/uploads/2026/02/soc-logo.png" alt="SOC" class="badge-default">
+        </a>
+        <a href="#" class="credential-badge">
+          <img src="https://kansoft.ch/wp-content/uploads/2025/08/Untitled-design-4.png" alt="ISO Hover" class="badge-hover">
+          <img src="https://kansoft.ch/wp-content/uploads/2025/08/Untitled-design-3.png" alt="ISO" class="badge-default">
+        </a>
+      </div>
+
+      <a href="#" class="cta-btn">
+        Start Your Transformation
+        <span class="cta-arrow">→</span>
+      </a>
+    </div>
+
+    <!-- RIGHT: orbital visualisation -->
+    <div class="hero-right" id="heroRight">
+
+      <!-- Central orb -->
+      <div class="orb-wrap">
+        <div class="orb-core">🤖</div>
+        <div class="orb-ring orb-ring-1"></div>
+        <div class="orb-ring orb-ring-2"></div>
+        <div class="orb-ring orb-ring-3"></div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="fcard fcard-1" id="fc1">
+        <div class="fcard-label">Projects Delivered</div>
+        <div class="fcard-value">340+</div>
+        <div class="fcard-sub">Global enterprise clients</div>
+      </div>
+
+      <div class="fcard fcard-2" id="fc2">
+        <div class="fcard-label">AI Adoption Rate</div>
+        <div class="fcard-value">94%</div>
+        <div class="bar-rows">
+          <div class="bar-row">
+            ML/AI <div class="bar-track"><div class="bar-fill" data-w="92"></div></div><div class="bar-pct">92%</div>
+          </div>
+          <div class="bar-row">
+            Cloud <div class="bar-track"><div class="bar-fill" data-w="88"></div></div><div class="bar-pct">88%</div>
+          </div>
+          <div class="bar-row">
+            Data  <div class="bar-track"><div class="bar-fill" data-w="95"></div></div><div class="bar-pct">95%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fcard fcard-3" id="fc3">
+        <div class="fcard-label">Avg. Time to Value</div>
+        <div class="fcard-value">8 wks</div>
+        <div class="fcard-sub">From kickoff to deployment</div>
+      </div>
+
+      <div class="fcard fcard-4" id="fc4">
+        <div class="fcard-label">Client Satisfaction</div>
+        <div class="fcard-value">4.9 ★</div>
+        <div class="fcard-sub">Based on 120+ reviews</div>
+      </div>
+
+      <!-- Pill badges -->
+      <div class="pill-badge pill-1" id="pill1">✦ ISO 27001 Certified</div>
+      <div class="pill-badge pill-2" id="pill2">✦ SOC 2 Compliant</div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+/* ──────────────────────────────────────────────
+   CANVAS ANIMATION – fills the full hero section
+   Convergence point sits in the right half
+────────────────────────────────────────────── */
+(function () {
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+
+  function resize() {
+    const hero = canvas.parentElement;
+    canvas.width  = hero.offsetWidth;
+    canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', () => { resize(); rebuildStreams(); });
+
+  /* ── Color palette ── */
+  const colors = [
+    '#4488ff','#6644ff','#aa44ff','#ff66cc',
+    '#ffaa22','#44ccff','#8855ff','#ff4488',
+    '#22ddff','#ffcc44'
+  ];
+
+  /* ── Streams ── */
+  let streams = [];
+  const NUM_STREAMS = 32;
+
+  function rebuildStreams() {
+    streams = [];
+    const W = canvas.width, H = canvas.height;
+    /* Convergence target: right-half centre */
+    for (let i = 0; i < NUM_STREAMS; i++) {
+      let sx, sy;
+      if (i < 20) {
+        sx = W * 0.05 + (W * 0.95 - W * 0.05) * (i / 20);
+        sy = H + 10;
+      } else {
+        sx = W + 10;
+        sy = H * 0.05 + (H * 0.6) * ((i - 20) / 12);
+      }
+      streams.push({
+        color:     colors[i % colors.length],
+        sx, sy,
+        width:     1.2 + Math.random() * 1.6,
+        glowSize:  7  + Math.random() * 12,
+        opacity:   0.55 + Math.random() * 0.35,
+        offset:    Math.random() * 70 - 35,
+        progress:  Math.random(),
+        speed:     0.0025 + Math.random() * 0.003
+      });
+    }
+  }
+  rebuildStreams();
+
+  /* ── Particles ── */
+  const particles = Array.from({length: 90}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: Math.random() * 1.3,
+    o: Math.random() * 0.45 + 0.08
+  }));
+
+  /* ── Dots ── */
+  const dots = Array.from({length: 130}, () => ({
+    x: Math.random(), y: Math.random(),
+    r: 0.8 + Math.random() * 2.2,
+    o: 0.12 + Math.random() * 0.35,
+    ph: Math.random() * Math.PI * 2
+  }));
+
+  /* ── Bézier helper ── */
+  function bz(t, p0x,p0y,p1x,p1y,p2x,p2y) {
+    const m = 1 - t;
+    return { x: m*m*p0x + 2*m*t*p1x + t*t*p2x,
+             y: m*m*p0y + 2*m*t*p1y + t*t*p2y };
+  }
+
+  function drawStream(s) {
+    const W = canvas.width, H = canvas.height;
+    /* Convergence point: right-half middle */
+    const cx = W * 0.72, cy = H * 0.42;
+    const cpx = cx + s.offset * 0.3;
+    const cpy = cy - 80 + s.offset * 0.25;
+
+    const tail = Math.max(0, s.progress - 0.6);
+    const head = s.progress;
+    const steps = 64;
+
+    ctx.beginPath();
+    let first = true;
+    for (let i = 0; i <= steps; i++) {
+      const lt = tail + (head - tail) * (i / steps);
+      const pt = bz(lt, s.sx, s.sy, cpx, cpy, cx, cy);
+      if (first) { ctx.moveTo(pt.x, pt.y); first = false; }
+      else        ctx.lineTo(pt.x, pt.y);
+    }
+
+    ctx.shadowColor = s.color;
+    ctx.shadowBlur  = s.glowSize;
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth   = s.width;
+    ctx.globalAlpha = s.opacity * 0.9;
+    ctx.stroke();
+
+    /* Bright core */
+    ctx.lineWidth   = s.width * 0.35;
+    ctx.strokeStyle = '#ffffff';
+    ctx.globalAlpha = s.opacity * 0.35;
+    ctx.shadowBlur  = s.glowSize * 0.4;
+    ctx.stroke();
+
+    ctx.shadowBlur  = 0;
+    ctx.globalAlpha = 1;
+  }
+
+  let frame = 0;
+  function animate() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+
+    /* BG radial wash to blend streams with hero gradient */
+    const bg = ctx.createRadialGradient(W*0.72, H*0.42, 0, W*0.55, H*0.5, W*0.65);
+    bg.addColorStop(0,   'rgba(20, 5, 80, 0.28)');
+    bg.addColorStop(0.5, 'rgba(5, 5, 40, 0.08)');
+    bg.addColorStop(1,   'rgba(2, 8, 24, 0)');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    /* Particles */
+    particles.forEach(p => {
+      ctx.beginPath();
+      ctx.arc(p.x*W, p.y*H, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(150,200,255,${p.o})`;
+      ctx.fill();
+    });
+
+    /* Dots */
+    const t = frame * 0.018;
+    dots.forEach(d => {
+      const pulse = 0.5 + 0.5 * Math.sin(t + d.ph);
+      ctx.beginPath();
+      ctx.arc(d.x*W, d.y*H, d.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(60,140,255,${d.o * pulse})`;
+      ctx.shadowColor = '#4488ff';
+      ctx.shadowBlur = 4;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    });
+
+    /* Streams */
+    streams.forEach(s => {
+      s.progress += s.speed;
+      if (s.progress > 1.65) s.progress = 0;
+      drawStream(s);
+    });
+
+    /* Convergence glow */
+    const cx = W*0.72, cy = H*0.42;
+    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 140);
+    glow.addColorStop(0,   'rgba(2,158,132, 0.22)');
+    glow.addColorStop(0.4, 'rgba(80, 60, 200, 0.1)');
+    glow.addColorStop(1,   'rgba(0,0,0,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(cx-140, cy-140, 280, 280);
+
+    frame++;
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+/* ──────────────────────────────────────────────
+   INTERSECTION OBSERVER – trigger card reveal
+────────────────────────────────────────────── */
+(function () {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+
+      /* Floating cards */
+      ['fc1','fc2','fc3','fc4'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) setTimeout(() => el.classList.add('show'), 800 + i * 200);
+      });
+
+      /* Pill badges */
+      ['pill1','pill2'].forEach((id, i) => {
+        const el = document.getElementById(id);
+        if (el) setTimeout(() => el.classList.add('show'), 1600 + i * 200);
+      });
+
+      /* Orb */
+      const orb = document.querySelector('.orb-wrap');
+      if (orb) orb.style.opacity = '1';
+
+      /* Bar fills */
+      setTimeout(() => {
+        document.querySelectorAll('.bar-fill').forEach(bar => {
+          bar.style.width = (bar.dataset.w || 0) + '%';
+        });
+      }, 1200);
+
+      observer.disconnect();
+    });
+  }, { threshold: 0.15 });
+
+  const target = document.querySelector('.hero');
+  if (target) observer.observe(target);
+  else {
+    /* fallback if already in viewport */
+    setTimeout(() => {
+      document.querySelectorAll('.fcard,.pill-badge').forEach(el => el.classList.add('show'));
+      document.querySelectorAll('.bar-fill').forEach(b => b.style.width = (b.dataset.w||0)+'%');
+    }, 1000);
+  }
+})();
+</script>
+</body>
+</html>

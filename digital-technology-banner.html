@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Technology Banner</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;700;900&family=Rajdhani:wght@300;400;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #020818;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Exo 2', sans-serif;
+  }
+
+  .banner {
+    position: relative;
+    width: 900px;
+    height: 506px;
+    background: linear-gradient(135deg, #020818 0%, #050d2a 40%, #0a0535 70%, #070318 100%);
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+  }
+
+  .content {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .subtitle-top {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(100, 180, 255, 0.7);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.0;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  h1 span {
+    display: block;
+    font-weight: 300;
+    font-size: 44px;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .tagline {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(150, 200, 255, 0.65);
+    letter-spacing: 1px;
+    margin-bottom: 36px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 32px;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-label {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 9px;
+    color: rgba(120, 170, 220, 0.6);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .stat-number {
+    font-size: 26px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .stat-number sub {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(100,200,255,0.8);
+    vertical-align: super;
+    font-size: 13px;
+  }
+
+  .stat-desc {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 10px;
+    color: rgba(120, 170, 220, 0.55);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .dot-label {
+    width: 5px; height: 5px;
+    background: rgba(100,180,255,0.5);
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+</style>
+</head>
+<body>
+<div class="banner">
+  <canvas id="c"></canvas>
+
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = 900, H = 506;
+canvas.width = W;
+canvas.height = H;
+
+// Color palette for streams
+const colors = [
+  '#4488ff', '#6644ff', '#aa44ff', '#ff66cc',
+  '#ffaa22', '#44ccff', '#8855ff', '#ff4488',
+  '#22ddff', '#ffcc44'
+];
+
+// Convergence point - right side, middle
+const cx = W * 0.72, cy = H * 0.42;
+
+// Create streams
+const streams = [];
+const NUM_STREAMS = 28;
+
+for (let i = 0; i < NUM_STREAMS; i++) {
+  const color = colors[i % colors.length];
+  // Start points spread from bottom and right
+  let startX, startY;
+  if (i < 18) {
+    // Come from bottom
+    startX = W * 0.1 + (W * 0.95 - W * 0.1) * (i / 18);
+    startY = H + 10;
+  } else {
+    // Come from right side (top)
+    startX = W + 10;
+    startY = H * 0.0 + (H * 0.35) * ((i - 18) / 10);
+  }
+
+  streams.push({
+    color,
+    startX, startY,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.003 + Math.random() * 0.004,
+    width: 1.2 + Math.random() * 1.5,
+    glowSize: 6 + Math.random() * 10,
+    opacity: 0.7 + Math.random() * 0.3,
+    offset: Math.random() * 60 - 30, // slight offset from convergence point
+    progress: Math.random(), // animation progress 0-1
+    animSpeed: 0.003 + Math.random() * 0.003
+  });
+}
+
+// Dot field
+const dots = [];
+for (let i = 0; i < 120; i++) {
+  dots.push({
+    x: Math.random() * W * 0.55,
+    y: H * 0.55 + Math.random() * H * 0.5,
+    r: 1 + Math.random() * 2.5,
+    opacity: 0.15 + Math.random() * 0.4,
+    pulse: Math.random() * Math.PI * 2
+  });
+}
+
+// Stars/particles
+const particles = [];
+for (let i = 0; i < 80; i++) {
+  particles.push({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: Math.random() * 1.2,
+    opacity: Math.random() * 0.5 + 0.1
+  });
+}
+
+function bezierPoint(t, p0x, p0y, p1x, p1y, p2x, p2y) {
+  const mt = 1 - t;
+  return {
+    x: mt*mt*p0x + 2*mt*t*p1x + t*t*p2x,
+    y: mt*mt*p0y + 2*mt*t*p1y + t*t*p2y
+  };
+}
+
+function drawStream(s, t) {
+  // Control point pulls stream into convergence area
+  const cpx = cx + s.offset * 0.3;
+  const cpy = cy - 80 + s.offset * 0.2;
+
+  // Draw trail: only draw from (1-progress) to 1, creating a moving snake
+  const prog = s.progress;
+  const tailLength = 0.6;
+  const head = prog;
+  const tail = Math.max(0, prog - tailLength);
+
+  const steps = 60;
+  ctx.beginPath();
+  let first = true;
+  for (let i = 0; i <= steps; i++) {
+    const localT = tail + (head - tail) * (i / steps);
+    const pt = bezierPoint(localT, s.startX, s.startY, cpx, cpy, cx + s.offset * 0.1, cy + s.offset * 0.15);
+    // Fade at tail and head
+    const fadeT = i / steps;
+    const alpha = Math.sin(fadeT * Math.PI) * s.opacity;
+
+    if (first) { ctx.moveTo(pt.x, pt.y); first = false; }
+    else ctx.lineTo(pt.x, pt.y);
+  }
+
+  // Glow effect
+  ctx.shadowColor = s.color;
+  ctx.shadowBlur = s.glowSize;
+  ctx.strokeStyle = s.color;
+  ctx.lineWidth = s.width;
+  ctx.globalAlpha = s.opacity * 0.9;
+  ctx.stroke();
+
+  // Brighter core
+  ctx.shadowBlur = s.glowSize * 0.5;
+  ctx.lineWidth = s.width * 0.4;
+  ctx.strokeStyle = '#ffffff';
+  ctx.globalAlpha = s.opacity * 0.4;
+  ctx.stroke();
+
+  ctx.shadowBlur = 0;
+  ctx.globalAlpha = 1;
+}
+
+let frame = 0;
+function animate() {
+  ctx.clearRect(0, 0, W, H);
+
+  // Background gradient
+  const bg = ctx.createRadialGradient(W*0.7, H*0.4, 0, W*0.5, H*0.5, W*0.7);
+  bg.addColorStop(0, 'rgba(20, 5, 80, 0.3)');
+  bg.addColorStop(0.5, 'rgba(5, 5, 40, 0.1)');
+  bg.addColorStop(1, 'rgba(2, 8, 24, 0)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Draw particles/stars
+  particles.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(150,200,255,${p.opacity})`;
+    ctx.fill();
+  });
+
+  // Draw dot field
+  const t = frame * 0.02;
+  dots.forEach(d => {
+    const pulse = 0.5 + 0.5 * Math.sin(t + d.pulse);
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, d.r, 0, Math.PI*2);
+    ctx.fillStyle = `rgba(60,140,255,${d.opacity * pulse})`;
+    ctx.shadowColor = '#4488ff';
+    ctx.shadowBlur = 4;
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  });
+
+  // Draw streams
+  streams.forEach(s => {
+    s.progress += s.animSpeed;
+    if (s.progress > 1.6) s.progress = 0;
+    drawStream(s, t);
+  });
+
+  // Convergence glow
+  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, 120);
+  glow.addColorStop(0, 'rgba(140, 80, 255, 0.25)');
+  glow.addColorStop(0.4, 'rgba(80, 60, 200, 0.1)');
+  glow.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(cx-120, cy-120, 240, 240);
+
+  frame++;
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</body>
+</html>
