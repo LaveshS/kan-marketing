@@ -189,7 +189,7 @@
       color: var(--navy-deep);
       padding: 16px 32px;
       border-radius: 8px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 15px;
       text-decoration: none;
       border: none;
@@ -370,7 +370,7 @@
     
     .blind-spots-title {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 2px;
       color: var(--teal-dark);
@@ -426,7 +426,7 @@
       border: 1px solid rgba(46,196,160,0.35);
       color: var(--teal-light);
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
       padding: 4px 12px;
@@ -574,7 +574,7 @@
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--teal-dark);
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 8px;
     }
     
@@ -605,7 +605,7 @@
       letter-spacing: 2px;
       color: var(--teal-dark);
       margin-bottom: 18px;
-      font-weight: 700;
+      font-weight: 600;
     }
     
     .challenge-list, .solution-list {
@@ -634,7 +634,7 @@
       content: '✓';
       flex-shrink: 0;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--teal-dark);
     }
     
@@ -680,7 +680,7 @@
     
     .impact-content h5 {
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--white);
       margin-bottom: 4px;
     }
@@ -716,7 +716,7 @@
       color: var(--navy);
       padding: 16px 32px;
       border-radius: 8px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 15px;
       text-decoration: none;
       border: none;
@@ -776,7 +776,7 @@
       margin-bottom: 10px;
     }
     
-    .phase-title { font-weight: 700; font-size: 15px; margin-bottom: 10px; color: var(--navy); }
+    .phase-title { font-weight: 600; font-size: 15px; margin-bottom: 10px; color: var(--navy); }
     .phase-desc { font-size: 13px; color: var(--muted-light); line-height: 1.65; }
     
     .pilot-bottom {
@@ -796,7 +796,7 @@
     
     .pilot-feature-list h4 {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 1.5px;
       color: var(--navy);
@@ -818,7 +818,7 @@
     .feature-row .check {
       color: var(--teal-dark);
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 600;
       flex-shrink: 0;
     }
     
@@ -883,7 +883,7 @@
     }
     
     .seg-feature-icon { font-size: 24px; margin-bottom: 12px; color: var(--white);}
-    .seg-feature h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--white); }
+    .seg-feature h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--white); }
     .seg-feature p { font-size: 13px; color: var(--white); line-height: 1.65; }
     
     /* ── WHY KANSOFT (WHITE) ── */
@@ -920,7 +920,7 @@
     }
     
     .why-num small { font-size: 26px; color: var(--teal-dark); }
-    .why-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: var(--navy); }
+    .why-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; color: var(--navy); }
     .why-card p { font-size: 13px; color: var(--muted-light); line-height: 1.65; }
     
     .why-tagline {
@@ -969,7 +969,7 @@
     
     .faq-item h4 {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--navy);
       margin-bottom: 12px;
       display: flex;
@@ -1064,7 +1064,7 @@
       flex-shrink: 0;
     }
     
-    .cta-option-label { font-size: 14px; font-weight: 700; }
+    .cta-option-label { font-size: 14px; font-weight: 600; }
     .cta-option-sub { font-size: 12px; color: var(--white); margin-top: 2px; }
     
     /* ── FORM ── */
@@ -1092,7 +1092,7 @@
     .form-group label {
       display: block;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--muted-light);
@@ -1150,7 +1150,7 @@
       padding: 16px;
       border-radius: 8px;
       font-family: 'Sora', sans-serif;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 15px;
       cursor: pointer;
       transition: all 0.2s;
@@ -1243,7 +1243,7 @@
       line-height: 1.4;
     }
     .cs-header-section{
-
+      
       padding-top: 40px; 
       
       p{
@@ -1270,11 +1270,18 @@
       }
     }
     @media (max-width: 992px) {
-    .btn-secondary-dark {
+      .btn-secondary-dark {
         padding: 6px 15px !important;
         font-size: 14px !important;
+      }
     }
-  }
+    @media (max-width: 540px) {
+      .hero h1 {
+        font-size: 32px !important;
+      }
+          
+    }
+    
   </style>
 </head>
 <body>
@@ -1295,7 +1302,7 @@
       <div class="hero-glow-2"></div>
       <div class="hero-inner">
         <div class="hero-badge"><span class="dot"></span> For Indian Cement Manufacturers</div>
-        <h1>Moving Beyond <span class="line-accent">ERP</span><br><span class="line-muted">in the Cement Industry</span></h1>
+        <h1>Moving Beyond <span class="line-accent">ERP</span><br><span class="line-muted">Into AI-Powered Plant-to-Market Control.</span></h1>
         <p class="hero-sub">India's next competitive edge in cement isn't capacity.<br><strong>It's control — from plant to market, in real time.</strong><br>Extend your ERP without replacing it. Proven in 90 days.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn-primary">Request a 90-Day Pilot Blueprint →</a>
@@ -1357,6 +1364,7 @@
             <li>Integrated RFQ and procurement workflows</li>
             <li>Real-time executive dashboards</li>
             <li>Role-based secure system integration</li>
+            <li>AI Led Software/Platform Development</li>
           </ul>
           <a href="#contact" class="casestudy-download">Download Full Case Study →</a>
         </div>
@@ -1484,15 +1492,68 @@
             </div>
           </div>
         </div>
+        
       </div>
       
-      <div class="auction-cta-box reveal">
+      <!-- <div class="auction-cta-box reveal">
         <h4>Want to optimize your freight procurement?<br>Download the full reverse auction case study.</h4>
         <a href="#contact" class="btn-white">Download Auction Case Study →</a>
-      </div>
+      </div> -->
     </div>
   </section>
-  
+  <div class="segment-section">
+    <div class="section-inner">
+      <div>
+        <div class="section-label-dark">// AI-Led Capabilities</div>
+        <h4 class="mb-2 text-white">Intelligence Built Into Every Layer We Deliver</h4>
+        <p class="text-white mb-4">Kansoft's AI-led development approach means the software we build doesn't just display data — it learns from it, interprets it, and helps your teams act faster and smarter.</p>
+        <div class="impact-list">
+          <div class="impact-item seg-feature reveal visible">
+            <div class="impact-icon">🤖</div>
+            <div class="impact-content">
+              <h5>Smart Bid Optimization</h5>
+              <p class="mb-0">AI logic embedded in freight procurement to detect tie scenarios, sniper patterns, and optimal re-bidding windows — unlocking savings that manual processes routinely miss.</p>
+            </div>
+          </div>
+          <div class="impact-item seg-feature reveal visible">
+            <div class="impact-icon">📡</div>
+            <div class="impact-content">
+              <h5>Real-Time Predictive Dashboards</h5>
+              <p class="mb-0">Leadership dashboards that go beyond reporting — surfacing predictive alerts on inventory gaps, credit risk, and dispatch bottlenecks before they escalate.</p>
+            </div>
+          </div>
+          <div class="impact-item seg-feature reveal visible">
+            <div class="impact-icon">📱</div>
+            <div class="impact-content">
+              <h5>AI-Assisted Mobile Workflows</h5>
+              <p class="mb-0">Field and dealer mobile apps powered by intelligent form logic, auto-populated fields, and anomaly flagging — reducing input errors and accelerating response cycles.</p>
+            </div>
+          </div>
+          <div class="impact-item seg-feature reveal visible">
+            <div class="impact-icon">🔗</div>
+            <div class="impact-content">
+              <h5>Intelligent ERP Integration Layer</h5>
+              <p class="mb-0">AI-augmented connectors that translate, reconcile, and validate data flows between your ERP and ecosystem — no manual reconciliation, no data drift.</p>
+            </div>
+          </div>
+          <div class="impact-item seg-feature reveal visible">
+            <div class="impact-icon">💡</div>
+            <div class="impact-content">
+              <h5>Procurement Pattern Learning</h5>
+              <p class="mb-0">Systems that model your procurement cycles over time — identifying underperforming routes, vendor trends, and quantity governance improvements automatically.</p>
+            </div>
+          </div>
+          <div class="impact-item seg-feature reveal visible">
+            <div class="impact-icon">🌱</div>
+            <div class="impact-content">
+              <h5>Automated ESG Aggregation</h5>
+              <p class="mb-0">AI-powered sustainability data pipelines that aggregate emissions, energy, and compliance data across all plants — board-ready reporting without manual lift.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- PILOT -->
   <section class="pilot-section">
     <div class="section-inner">
@@ -1628,7 +1689,7 @@
   <!-- FOOTER -->
   <footer>
     <!-- <a href="https://kansoftware.com" class="footer-logo"><img src="https://kansoftware.com/wp-content/uploads/2025/09/Asset-1.png" alt="Kansoft" /></a> -->
-    <span class="footer-copy">Copyright © 2010-<span id="year"></span> Kansoft Pvt. Ltd. All Rights Reserved.</span>
+    <span class="footer-copy">Copyright © 2010-<span id="year"></span> Kansoft Solutions Pvt. Ltd. All Rights Reserved.</span>
     <div class="footer-links">
       <a href="https://kansoftware.com">Home</a>
       <a href="https://kansoftware.com/casestudy/">Case Studies</a>

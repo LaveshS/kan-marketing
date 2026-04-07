@@ -1,0 +1,557 @@
+.menu-item-13297 .col-lg-2 .pix-menu-box a.pix-img-overlay.pix-box-container {
+    
+    padding-top: 100px!important;
+    margin-top: -100px;
+}
+span.dscf7_lt {
+    color: white;
+}
+img.dscf7_captcha_icon {
+    display: none;
+}
+.pix-post-meta-date.flex-fill2.text-right.text-body-default.text-sm {
+    display: none;
+}
+
+.actions {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+    padding: 0px 0px !important;
+}
+
+
+#qlwapp{
+    bottom:7%!important;
+}
+.mobile{
+    display:none;
+}
+/* css for global fonts
+*/
+h2.text-secondary,h2.text-white {
+    font-size: 32px !important;
+    line-height: 55px;
+}
+h1.pix-sliding-headline {
+    font-size: 35px !important;
+    line-height: 65px !important;
+}
+.text-small, .text-sm, .typeahead.dropdown-menu li a, .bootstrap-autocomplete.dropdown-menu.show a {
+    font-size: 18px !important;
+}
+body {
+    font-size: 18px!important;
+    font-weight:500!important;
+    color:black!important;
+}
+.home-blog-slider a.text-heading-default {
+    color: black !important;
+}
+div#pix-entry-content h3,div#pix-entry-content h2,div#pix-entry-content h4 {
+    color: black;
+}
+
+.navbar-light.navbar-nav.nav-link.text-body-default, .text-body-default{
+    color:black!important;
+}
+.h5, h5, .h6, h6 {
+    font-size: 23px !important;
+}
+.text-18,	.text-small, .text-sm {
+    font-size: 18px!important;
+    line-height: 26px!important;
+}
+p{
+    
+}
+section#future .pix-content-box.card {
+    min-height: 400px;
+}
+/* css for global ends
+*/
+@media only screen and (max-width: 600px) {
+    div#careerpop {
+        padding-left: 0px !important;
+        padding-right: 0px !important;
+    }
+    div#careerpop .wpb_wrapper{
+        width:95%!important;
+    }
+    
+    #qlwapp{
+        bottom:12%!important;
+    }
+    section#future .pix-content-box.card {
+        min-height: auto;
+    }
+}
+
+@media only screen and (max-width: 720px) {
+    .desktop{
+        display:none;
+    }
+    .mobile{
+        display:block;
+    }
+    
+    h2.text-secondary, h2.text-white {
+        font-size: 29px !important;
+        line-height: 50px!important;
+    }
+    .text-18,	.text-small, .text-sm {
+        font-size: 18px!important;
+        line-height: 26px!important;
+    }
+    h1.pix-sliding-headline {
+        font-size: 32px !important;
+        line-height: 50px !important;
+    }
+    h3 {
+        font-size: 25px !important;
+        line-height: 40px !important;
+    }
+    .text-20 {
+        font-size: 18px !important;
+        line-height: 30px !important;
+    }
+}
+
+.h1-text{
+    font-size:28px!important;
+    font-weight: 600;
+    color: #131313!important;
+    font-family: Oswald,sans-serif !important;
+    letter-spacing: 0.02em;
+}
+.h1-text-35{
+    font-size:35px!important;
+}
+@media only screen and (min-width: 1024px) {
+    .jconfirm.jconfirm-pix-main-popup .jconfirm-box.pix-popup-animate {
+        width: 85%!important;
+        height: auto;
+    }
+   }
+
+.pix-post-meta-author.text-heading-default.font-weight-bold {
+    display: none !important;
+}
+/* Form service page */
+#wpcf7-f17031-p20107-o1 label{
+    color:black;
+}
+#wpcf7-f17031-p20107-o1 input, #wpcf7-f17031-p20107-o1 textarea{
+    border: 1px solid #00000026;
+}
+#wpcf7-f17031-p20107-o1{
+    background:white;
+    padding: 20px;
+    border-radius:10px;
+    box-shadow: 0 1px 3px 0 rgb(4 4 4 / 50%);
+}	
+#wpcf7-f17031-p20107-o1 {
+    padding: 20px 20px 0px 20px !important;
+}
+
+.hire-talent-section .pix-pb-102.pt-4 {
+    padding-top: 0px !important;
+}
+
+.data-eng-cards-with-image.vc_custom_1733225287836 .card-footer.text-right{
+    display:none !important;
+}
+
+/* 	
+#post-13780 .vc_custom_1624097264450 .pix-content-box img.img-fluid.pix-img-scale.pix-fit-cover2.rounded-0.card-img-top {
+height: 200px !important;
+} */
+
+.pix-topbar-normal {
+    background-color: var(--primary-color) !important; 
+}
+
+body .vc_section.vc_hidden {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.contact-us-footer {
+    padding-top: 60px !important;
+}
+
+/* Hide Contact Form 7 honeypot completely (label + input) */
+.wpcf7-honeypot,
+.wpcf7-honeypot *,
+.hp-message,
+span[id*="honeypot"],
+input[name^="honeypot"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+.cs-case-study-wrapper .vc_grid	.vc_grid-item .vc_custom_heading h5{
+    text-align: left !important;	
+}
+.cs-case-study-wrapper .vc_grid	.vc_gitem-zone img{
+    height: 200px !important;
+}
+.cs-case-study-wrapper a{		
+    color: #495057 !important;
+}
+.cs-case-study-wrapper .vc_pageable-slide-wrapper  a:hover{
+    background-color: transparent !important;
+    color: #495057 !important;
+}
+.cs-case-study-wrapper .cs-default-button{
+    margin-bottom: 5px !important;
+}
+@media (max-width: 767px){
+    /* Equal height for slider cards */
+    .cs-cloud-mig-section .pix-content-box{
+        min-height: 280px;
+        display: flex;
+        align-items: stretch;
+    }
+    
+    .cs-cloud-mig-section .card-body{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+    .data-eng-cards-with-image .card.pix-content-box.pix-card-element {
+        min-height: auto !important;
+        margin-top: 16px !important;
+        margin-bottom: 16px !important;
+    }
+    .cs-why-ksoft-text{
+        padding-bottom: 30px;
+    }
+}
+@media (min-width: 768px) and (max-width: 991px){
+    /* Equal height for slider cards */
+    .cs-cloud-mig-section .pix-content-box{
+        min-height: 500px;
+        display: flex;
+        align-items: stretch;
+    }
+    
+    .cs-cloud-mig-section .card-body{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+    .data-eng-our-process-cards     .vc_col-sm-3 {
+        width: 50%;
+        margin-bottom: 5%;
+    }
+    #OurProcessForDataAnlys.data-eng-our-process-cards .card.pix-content-box.pix-card-element {
+        min-height: 17rem !important;
+        height: 17rem !important;
+    }
+}
+@media (min-width: 992px){
+    /* Equal height for slider cards */
+    .cs-cloud-mig-section .pix-content-box{
+        min-height: 280px;
+        display: flex;
+        align-items: stretch;
+    }
+    
+    .cs-cloud-mig-section .card-body{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+    
+}
+@media (min-width: 992px) and (max-width: 1199px){
+    .custom-color-blue .pix-content-box{
+        min-height: 407px;
+    }
+    .data-eng-cards-with-image .card.pix-content-box.pix-card-element {
+        min-height: 18rem !important;
+        height: 32rem;
+    }
+}
+@media (min-width: 768px){
+    .cs-card-redirection-style-none{
+        pointer-events: none;
+        .pixicon-angle-right{
+            display: none;}
+            
+        }
+        .cs-future-intel-section.vc_row.vc_row-fluid {
+            display: flex;
+        }
+        
+        .cs-future-intel-section .height-col {
+            display: flex;
+        }
+        
+        .cs-future-intel-section .height-col .vc_column-inner {
+            display: flex;
+            width: 100%;
+        }
+        
+        .cs-future-intel-section .height-col .wpb_wrapper {
+            display: flex;
+            width: 100%;
+        }
+        
+        .cs-future-intel-section .height-col .pix-content-box {
+            height: 100%;
+            width: 100%;
+        }
+        .end-to-end-eng-section{
+            display: flex;
+            margin-bottom: 50px;
+            
+            .vc_column-inner{
+                height: 100%;
+                min-height: 100%;
+                .wpb_wrapper{
+                    height: 100%;
+                    position: relative;
+                    min-height: 100%;
+                    .card{
+                        min-height: 100%;
+                    }
+                }
+            }
+        }
+    }
+    
+    .cs-get-in-touch-cards.vc_row-o-equal-height .vc_column_container {
+        display: flex;
+    }
+    
+    .cs-get-in-touch-cards.vc_row-o-equal-height .vc_column-inner {
+        display: flex;
+        width: 100%;
+    }
+    
+    .cs-get-in-touch-cards.vc_row-o-equal-height .pix-content-box {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }  
+    .data-eng-cards-with-image .vc_column_container{
+        display:flex;
+    }
+    
+    .data-eng-cards-with-image .vc_column-inner{
+        display:flex;
+        flex-direction:column;
+        width:100%;
+    }
+    
+    .data-eng-cards-with-image .pix-content-box{
+        display:flex;
+        flex-direction:column;
+        height:100%;
+    }
+    
+    .data-eng-cards-with-image .card-body{
+        flex-grow:1;
+    }
+    @media (min-width: 1200px){
+        .data-eng-cards-with-image .card.pix-content-box.pix-card-element {
+            min-height: 18rem !important;
+            height: 26rem;
+        }
+        #OurProcessForDataAnlys.data-eng-our-process-cards .card.pix-content-box.pix-card-element {
+            min-height: 20rem !important;
+            height: 19rem !important;
+        }
+    }
+    @media (min-width: 767px) and (max-width: 991px){
+        .data-eng-cards-with-image .card.pix-content-box.pix-card-element {
+            min-height: auto !important;
+            height: 21rem;
+            margin-bottom: 0px !important;
+        }
+        .data-eng-cards-with-image .vc_column_container.vc_col-sm-3{
+            width: 50%;
+        }
+    }
+    @media (max-width:767px){
+        .data-eng-cards-with-image .feature_img {
+            top: 50px;
+            z-index: 10;
+        }
+        .data-eng-our-process-cards .card.pix-content-box.pix-card-element {
+            min-height: auto !important;
+        }
+        #OurProcessForDataAnlys.data-eng-our-process-cards .card.pix-content-box.pix-card-element {
+            min-height: auto !important;
+            height: auto !important;
+        }
+    }
+    .data-eng-our-process-cards {
+        display: flex;
+        flex-wrap: wrap;
+        .wpb_wrapper {
+            position: relative;
+            height: 100%;
+        }
+    }
+    
+    .data-eng-our-process-cards .wpb_column {
+        display: flex;
+    }
+    
+    .data-eng-our-process-cards .card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        width: 100%;
+    }
+    
+    .data-eng-our-process-cards .card-body {
+        flex-grow: 1;
+    }
+    @media (min-width: 992px) and (max-width: 1199px){
+        .cloud-migration-wrapper .card{
+            min-height: 345px;
+        }
+    }
+    .joinchat{
+        z-index: 999999999 !important;
+    }
+    .cs-hirenow-talent-columns .card{
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+    @media (min-width: 767px) and (max-width: 1200px){
+        .cs-other-analytics-section .card-title{
+            font-size: 15px !important;
+            height: 60px;
+            display: flex;
+            align-items: center;
+        }
+    }
+    .cs-services-list .vc_grid-btn-load_more a{
+        color: #fff!important;
+        padding: 0.5625rem 1.125rem;
+        font-size: 0.875rem;
+        line-height: 1.8;
+        border-radius: 4px;
+        font-weight: 700 !important;
+    }
+    .cs-img-card-section .vc_grid-item img{
+        height: 240px;
+    }
+    #important-modues-section .pix-content-box{
+        background: linear-gradient(to right, var(--secondary-light-color), var(--primary-light-color)) fixed !important;
+    }
+    .pix-header-desktop .navbar .dropdown-menu .submenu-box .item-inner .menu-item-no-link{
+        padding-top: 0px !important;
+        padding-bottom: 0px !important;
+    }
+    .Key-features-class{
+        display: flex;
+        flex-wrap: wrap;
+        
+        .vc_column_container {
+            display: flex;
+        }
+        .vc_column-inner{
+            height: 100%;
+        }.wpb_wrapper {
+            height: calc(100% - 2rem);
+            position: relative;
+        }
+        .pix-card-element {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+    }
+    .why-app-mod-section{
+        display: flex;
+        
+        .vc_column_container {
+            display: flex;
+        }
+        
+        .pix-content-box {
+            height: 100%;
+        }
+        .wpb_wrapper {
+            position: relative;
+            height: calc(100% - 1rem);
+        }
+    }
+    @media (max-width: 767px){
+        .why-app-mod-section{
+            flex-direction: column;
+        }
+    }
+    #OurProcessForBI.data-eng-our-process-cards .card.pix-content-box.pix-card-element {
+        height: 23rem !important;
+        min-height: 23rem !important;
+    }
+    #OurProcessForDataAnlys.data-eng-our-process-cards .card.pix-content-box.pix-card-element {
+        min-height: 24rem;
+        height: 24rem;
+    }
+    /* Ensure the column inner container is a flexbox */
+    .cs-erp-types-row .vc_column-inner {
+        display: flex !important;
+        flex-direction: column;
+        height: 100%;
+        
+    }
+    
+    /* Ensure the wpb_wrapper fills the height */
+    .cs-erp-types-row .wpb_wrapper {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+    }
+    
+    /* Force the card to take up 100% of the height */
+    .cs-erp-types-row .pix-content-box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;margin-bottom: 16px;
+    }
+    .services-listing-page{
+        .vc_grid-item{
+            .vc_gitem-zone-img{
+                height: 250px;
+            }
+        }
+    }
+    .img-fluid.w-1002.pix-scene-elm.pix-rotating-inverse.pix-duration-md {
+        display: none;}
+        #footerClientLogo .col-md {
+            padding-left: 7px;
+            padding-right: 7px;
+        }
+        .content-area article.post.type-post{
+            h1, .h1{
+                font-size: 36px!important;
+            }
+            h2, .h2{
+                font-size: 32px!important;
+            }
+            h3, .h3{
+                font-size: 28px!important;
+            }
+            h4, .h4{
+                font-size: 24px!important;
+            }
+            h5, .h5{
+                font-size: 20px!important;
+            }
+            h6, .h6{
+                font-size: 16px!important;
+            }
+        }
+        
